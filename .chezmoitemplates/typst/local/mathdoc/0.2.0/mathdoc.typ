@@ -33,8 +33,9 @@
 //  Rendu des énoncés : « Théorème 1.2 (titre). » suivi du corps.
 // ---------------------------------------------------------------------------
 
-// Un énoncé n'est jamais coupé entre deux pages.
-#let unbreakable(body) = block(breakable: false, body)
+// Un énoncé n'est jamais coupé entre deux pages. La largeur pleine centre les
+// équations en bloc sur la ligne même quand le texte de l'énoncé est court.
+#let unbreakable(body) = block(width: 100%, breakable: false, body)
 
 // Énoncés en italique (théorèmes et assimilés).
 #let render-italic(prefix: none, title: "", full-title: auto, body) = unbreakable({
