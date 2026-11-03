@@ -13,9 +13,11 @@ README.md
 Library
 {{ end }}
 
-# Only publish mathdoc 0.2.0; keep other local packages as source material.
+# Only publish mathdoc 0.2.0 and examen 0.1.0; keep other local packages as
+# source material.
 .local/share/typst/packages/local/*
 !.local/share/typst/packages/local/mathdoc
+!.local/share/typst/packages/local/examen
 .local/share/typst/packages/local/mathdoc/*
 !.local/share/typst/packages/local/mathdoc/0.2.0
 

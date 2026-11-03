@@ -1,6 +1,7 @@
 # Dotfiles macOS / Linux
 
-Ce dépôt prépare Git, Zsh et le paquet Typst local `mathdoc:0.2.0`.
+Ce dépôt prépare Git, Zsh et les paquets Typst locaux `mathdoc:0.2.0` et
+`examen:0.1.0`.
 Les configurations Ghostty et Zathura restent disponibles, mais ne font pas
 partie de la sélection ci-dessous. Un `chezmoi apply` sans argument les inclut.
 
@@ -11,20 +12,21 @@ partie de la sélection ci-dessous. Un `chezmoi apply` sans argument les inclut.
   la liste des plugins. `.zshrc` charge ses fichiers depuis `$ZDOTDIR`.
 - Antidote est installé au premier démarrage de Zsh. Ses dépôts, ses caches et
   le fichier généré `.zsh_plugins.zsh` ne sont pas versionnés.
-- `.chezmoitemplates/typst/local/mathdoc/0.2.0` contient la source unique du
-  paquet. C'est ici qu'il faut modifier son contenu.
+- `.chezmoitemplates/typst/local/mathdoc/0.2.0` et
+  `.chezmoitemplates/typst/local/examen/0.1.0` contiennent la source unique de
+  chaque paquet. C'est ici qu'il faut modifier leur contenu.
 - Deux jeux de petits fichiers `.tmpl` incluent ces mêmes sources. Ils
   produisent des fichiers ordinaires à l'emplacement natif de chaque OS :
-  - Linux : `~/.local/share/typst/packages/local/mathdoc/0.2.0` ;
-  - macOS : `~/Library/Application Support/typst/packages/local/mathdoc/0.2.0`.
+  - Linux : `~/.local/share/typst/packages/local/<paquet>/<version>` ;
+  - macOS : `~/Library/Application Support/typst/packages/local/<paquet>/<version>`.
 - `.chezmoiignore` sélectionne uniquement l'arborescence de l'OS courant.
-  Aucun lien symbolique ni copie du paquet sous `.local` n'est déployé sur Mac.
+  Aucun lien symbolique ni copie des paquets sous `.local` n'est déployé sur Mac.
 - Le préfixe chezmoi `private_` conserve les permissions 700 de `.local`,
   `.local/share`, `Library` et `Library/Application Support`. Il ne fait pas
   partie du nom déployé.
 - Aucun modèle Windows n'est conservé.
 
-Le paquet dépend de `@preview/theorion:0.4.1` et `@preview/itemize:0.2.0`.
+Les paquets dépendent de `@preview/theorion:0.4.1` et `@preview/itemize:0.2.0`.
 Typst / Tinymist télécharge ces paquets et leurs dépendances dans son cache.
 Le compilateur doit être au moins en version 0.15.0. Tinymist peut compiler
 sans installation séparée de la commande `typst`.
@@ -122,6 +124,6 @@ continuent d'utiliser les clés SSH.
   `cp` restent récursifs par défaut, conformément à la configuration existante.
 
 Les anciens paquets locaux restent dans les sources mais sont exclus du
-déploiement : seule la version `mathdoc:0.2.0` est sélectionnée.
+déploiement : seuls `mathdoc:0.2.0` et `examen:0.1.0` sont sélectionnés.
 Chezmoi ne supprime pas automatiquement les anciennes copies déjà déployées
 sur une autre machine.

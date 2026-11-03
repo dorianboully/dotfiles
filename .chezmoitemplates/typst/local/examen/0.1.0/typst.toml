@@ -1,0 +1,11 @@
+[package]
+name = "examen"
+version = "0.1.0"
+entrypoint = "examen.typ"
+authors = ["Dorian Boully"]
+description = "Sujets de contrôle et de TD, exercices et solutions."
+compiler = "0.15.0"
+
+[template]
+path = "template"
+entrypoint = "main.typ"
