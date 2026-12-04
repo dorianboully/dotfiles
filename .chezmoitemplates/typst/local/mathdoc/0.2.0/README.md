@@ -79,7 +79,9 @@ diagramme.
 
 Seules les équations en bloc labellisées sont numérotées, par section.
 `doc` active directement `el.config.ref.with(supplement: none)` et
-`el.default-enum` du package itemize. Les items numérotés se référencent avec
+`el.default-enum-list` du package itemize (listes numérotées et à puces ; sans
+cela, une équation en bloc dans un item à puce n'est pas centrée quand la ligne
+qui la précède est courte). Les items numérotés se référencent avec
 `<label>` et `@label`, y compris dans les intitulés d'une preuve `proof-terms`.
 Le module `el` est exporté pour les ancres explicites `#el.elabel(<cible>)`.
 Les listes de termes ne sont pas référencées automatiquement et les renvois

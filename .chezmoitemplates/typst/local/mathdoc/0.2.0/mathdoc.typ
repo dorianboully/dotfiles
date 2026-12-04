@@ -171,7 +171,10 @@
 
   // Renvois aux seuls items numérotés, avec le comportement standard d'itemize.
   show: el.config.ref.with(supplement: none)
-  show: el.default-enum
+  // default-enum-list (et non default-enum) : les listes à puces passent aussi
+  // par itemize, sinon une équation en bloc dans un item à puce dont la ligne
+  // précédente est courte n'est pas centrée.
+  show: el.default-enum-list
 
   // Seules les équations en bloc labellisées sont numérotées :
   // $ a = b $ <eq:exemple> → (1.1), (1.2), … par section ; renvoi : @eq:exemple.
