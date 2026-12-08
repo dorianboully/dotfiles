@@ -163,7 +163,7 @@
   // Fractions en ligne avec une barre oblique : $a/b$ → a/b.
   show math.equation.where(block: false): set math.frac(style: "horizontal")
 
-  set heading(numbering: "1.1")
+  set heading(numbering: "1.1", supplement: [section])
   show heading: set block(above: 1.4em, below: 0.8em)
 
   set enum(numbering: "(i)", indent: 0.6em)
