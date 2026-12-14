@@ -27,9 +27,12 @@ ou en anglais selon `lang`.
 `theorem`, `lemma`, `proposition`, `corollary`, `definition`, `example` et
 `remark` acceptent un corps et un titre optionnel (`title: "…"`). Ils partagent
 un compteur, remis à zéro à chaque section. Leurs variantes `theorem-box`,
-`lemma-box`, etc. ne sont pas numérotées. Un énoncé n'est jamais coupé entre
-deux pages, alors qu'une preuve peut l'être. `proof` fournit une preuve avec QED
-automatique ; `proof-terms` s'active dans une preuve pour aligner ses items
+`lemma-box`, etc. ne sont pas numérotées. Les énoncés et les preuves peuvent
+se poursuivre sur la page suivante. Pour garder un énoncé sur une seule page,
+l'entourer de `#unbreakable[#theorem[...] <thm:exemple>]`.
+
+`proof` fournit une preuve avec QED automatique. `proof-terms` s'active dans
+une preuve pour aligner ses items
 de termes sur la marge gauche. Les labels et `@label` donnent des renvois.
 
 `#qed` (sans parenthèses) place le symbole de fin de preuve à droite de la

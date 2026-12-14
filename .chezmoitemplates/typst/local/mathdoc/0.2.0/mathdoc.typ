@@ -33,19 +33,20 @@
 //  Rendu des énoncés : « Théorème 1.2 (titre). » suivi du corps.
 // ---------------------------------------------------------------------------
 
-// Un énoncé n'est jamais coupé entre deux pages. La largeur pleine centre les
-// équations en bloc sur la ligne même quand le texte de l'énoncé est court.
+// Pour garder ponctuellement un énoncé sur une seule page, utiliser
+// #unbreakable[#theorem[...] <thm:exemple>].
 #let unbreakable(body) = block(width: 100%, breakable: false, body)
 
+// La largeur pleine centre les équations en bloc même dans un énoncé court.
 // Énoncés en italique (théorèmes et assimilés).
-#let render-italic(prefix: none, title: "", full-title: auto, body) = unbreakable({
+#let render-italic(prefix: none, title: "", full-title: auto, body) = block(width: 100%, breakable: true, {
   if full-title != "" { strong[#full-title.] + sym.space }
   emph(body)
   parbreak()
 })
 
 // Énoncés en romain (définitions, exemples, remarques).
-#let render-roman(prefix: none, title: "", full-title: auto, body) = unbreakable({
+#let render-roman(prefix: none, title: "", full-title: auto, body) = block(width: 100%, breakable: true, {
   if full-title != "" { strong[#full-title.] + sym.space }
   body
   parbreak()
